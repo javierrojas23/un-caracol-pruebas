@@ -16,7 +16,8 @@ const CORE_ASSETS = [
   './tutorial-movil.jpeg',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './caracol-oton-al.png'
+  './caracol-oton-al.png',
+  './lapiz-acompanante.png'
 ];
 
 
