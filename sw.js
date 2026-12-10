@@ -2,7 +2,7 @@
 
 // Caché exclusiva de Un Caracol. Nunca elimina cachés de otros proyectos.
 const CACHE_PREFIX = 'un-caracol-pwa-';
-const CACHE_NAME = CACHE_PREFIX + 'v3';
+const CACHE_NAME = CACHE_PREFIX + 'v5';
 const SCOPE_URL = new URL(self.registration.scope);
 const SCOPE_PATH = SCOPE_URL.pathname;
 
@@ -14,10 +14,10 @@ const CORE_ASSETS = [
   './sw.js',
   './tutorial-computador.png',
   './tutorial-movil.jpeg',
+  './lapiz-acompanante.png',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './caracol-oton-al.png',
-  './lapiz-acompanante.png'
+  './caracol-oton-al.png'
 ];
 
 

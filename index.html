@@ -414,6 +414,32 @@ body.gameStarted .top{display:none}
  #completionMessage .completionCopy{font-size:.9rem}
 }
 
+
+/* Resumen pedagógico de resultados: solo se muestra al completar todos los niveles */
+#completionSummary{
+ display:none;width:100%;padding:14px 16px;border:1px solid #cfe2eb;
+ border-radius:16px;background:#f6fbfd;color:#234d66;box-sizing:border-box;
+}
+#completionSummary.show{display:block}
+#completionSummary h3{margin:0 0 5px;font-size:1.02rem;text-align:center;color:#245b78}
+#completionSummary .summaryIntro{margin:0 0 12px;text-align:center;color:#60798a;font-size:.82rem;line-height:1.35}
+#completionSummary .summaryRows{display:flex;flex-direction:column;gap:9px}
+#completionSummary .summaryRow{display:grid;grid-template-columns:64px minmax(50px,1fr) 42px;align-items:center;gap:9px}
+#completionSummary .summaryLevel{font-size:.84rem;font-weight:800;white-space:nowrap}
+#completionSummary .summaryTrack{height:10px;border-radius:20px;background:#e3edf2;overflow:hidden}
+#completionSummary .summaryFill{height:100%;border-radius:20px;background:#42a77c}
+#completionSummary .summaryValue{text-align:right;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums}
+#completionSummary .summaryAdvice{margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
+#completionSummary .summaryAttempts{margin:13px 0 0;text-align:center;color:#28566f;font-size:.9rem;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
+#completionSummary .summaryAttemptFeedback{margin:8px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
+@media(max-width:600px){
+ #completionSummary{padding:12px}
+ #completionSummary .summaryRows{gap:8px}
+ #completionSummary .summaryRow{grid-template-columns:58px minmax(40px,1fr) 38px;gap:7px}
+ #completionSummary .summaryLevel{font-size:.78rem}
+ #completionSummary .summaryValue{font-size:.84rem}
+}
+
 /* Ayuda amable cuando el estudiante aún no alcanza el 80% */
 #feedbackOverlay.helpTip{display:flex!important;align-items:center;gap:12px;text-align:left;background:#eff8fd;color:#234d66;border:2px solid #9ac9dc;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 #feedbackOverlay.helpTip img{width:76px;height:72px;object-fit:contain;flex:0 0 auto;transform:scaleX(-1)}
@@ -486,34 +512,8 @@ body.gameStarted .top{display:none}
 
 
 /* Lápiz acompañante: aparece únicamente mientras se realiza un trazo con mouse o tacto. */
-#pencilCursor{position:absolute;z-index:7;left:0;top:0;width:clamp(82px,14vw,132px);height:auto;display:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(25,45,55,.24));}
+#pencilCursor{position:absolute;z-index:7;left:0;top:0;width:clamp(88.56px,15.12vw,142.56px);height:auto;display:none;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(25,45,55,.24));}
 #pencilCursor.visible{display:block}
-
-/* Resumen pedagógico de resultados: solo se muestra al completar todos los niveles */
-#completionSummary{
- display:none;width:100%;padding:14px 16px;border:1px solid #cfe2eb;
- border-radius:16px;background:#f6fbfd;color:#234d66;box-sizing:border-box;
-}
-#completionSummary.show{display:block}
-#completionSummary h3{margin:0 0 5px;font-size:1.02rem;text-align:center;color:#245b78}
-#completionSummary .summaryIntro{margin:0 0 12px;text-align:center;color:#60798a;font-size:.82rem;line-height:1.35}
-#completionSummary .summaryRows{display:flex;flex-direction:column;gap:9px}
-#completionSummary .summaryRow{display:grid;grid-template-columns:64px minmax(50px,1fr) 42px;align-items:center;gap:9px}
-#completionSummary .summaryLevel{font-size:.84rem;font-weight:800;white-space:nowrap}
-#completionSummary .summaryTrack{height:10px;border-radius:20px;background:#e3edf2;overflow:hidden}
-#completionSummary .summaryFill{height:100%;border-radius:20px;background:#42a77c}
-#completionSummary .summaryValue{text-align:right;font-size:.9rem;font-weight:900;font-variant-numeric:tabular-nums}
-#completionSummary .summaryAdvice{margin:13px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
-#completionSummary .summaryAttempts{margin:13px 0 0;text-align:center;color:#28566f;font-size:.9rem;line-height:1.4;font-weight:800;font-variant-numeric:tabular-nums}
-#completionSummary .summaryAttemptFeedback{margin:8px 0 0;padding:11px 12px;border-radius:12px;background:#e8f4fa;color:#28566f;font-size:.84rem;line-height:1.45;text-align:center;font-weight:700}
-@media(max-width:600px){
- #completionSummary{padding:12px}
- #completionSummary .summaryRows{gap:8px}
- #completionSummary .summaryRow{grid-template-columns:58px minmax(40px,1fr) 38px;gap:7px}
- #completionSummary .summaryLevel{font-size:.78rem}
- #completionSummary .summaryValue{font-size:.84rem}
-}
-
 </style></head><body><main>
 <header><h1>Un Caracol</h1><p>Aprendamos a dibujar la llave de sol · Cinco niveles</p></header>
 <section class="panel"><div class="mascot">
@@ -666,13 +666,10 @@ function startSelectedLevel(selection){
  document.getElementById('levelSelectScreen').classList.remove('active');
  document.body.classList.add('gameStarted');
  activityMode=selection==='all'?'all':'single';
- levelResults=[null,null,null,null,null];
- score=0;tries=0;unlocked=0;
- document.getElementById('score').textContent=score;
- document.getElementById('tries').textContent=tries;
- syncProgressHud();
  if(selection==='all'){
-  level=0;
+  level=0;unlocked=0;score=0;tries=0;levelResults=[null,null,null,null,null];
+  document.getElementById('score').textContent=score;
+  document.getElementById('tries').textContent=tries;
   makeLevels();
   showLevelIntro(0);
   return;
@@ -745,8 +742,8 @@ const desc=[
 ];
 let level=0,score=0,tries=0,unlocked=0,drawing=false,done=false,last=null,points=[],finalStrokeInterrupted=false;
 let activityMode='all'; // 'single' cuando se inicia desde un nivel específico; 'all' para el recorrido completo.
-let levelAttemptStarted=false; // La primera ejecución de cada nivel cuenta como un intento.
-let levelResults=[null,null,null,null,null]; // Porcentajes definitivos, registrados solo al aprobar cada nivel.
+let levelAttemptStarted=false; // El primer trazado de cada nivel cuenta como un intento.
+let levelResults=[null,null,null,null,null];
 function syncProgressHud(){
  document.getElementById('hudLevel').textContent=(level+1)+' / 5';
  document.getElementById('hudScore').textContent=score;
@@ -1067,9 +1064,9 @@ function evaluate(){
  document.getElementById('dockProgress').textContent=pct+'%';
  document.getElementById('progress').textContent='Trazado cubierto: '+pct+'%';
  if(pct>=80){
+   if(activityMode==='all')levelResults[level]=pct;
    stopPencilAudio();playCelebration();
    if(!done){score++;document.getElementById('score').textContent=score;syncProgressHud();if(level===4)launchConfetti();}
-   if(activityMode==='all')levelResults[level]=pct;
    done=true;unlocked=Math.max(unlocked,level+1);
    // Bloquear Revisar en todos los niveles para impedir evaluaciones y sonidos repetidos.
    const checkButton=document.getElementById('check');
@@ -1108,7 +1105,6 @@ function returnToHome(){
  document.getElementById('completionOverlay').classList.remove('show');
  document.getElementById('completionSummary').classList.remove('show');
  document.getElementById('completionSummary').innerHTML='';
- levelResults=[null,null,null,null,null];
  document.getElementById('finalActions').classList.remove('show');
  document.getElementById('next').disabled=true;
  document.getElementById('dockNext').disabled=true;
