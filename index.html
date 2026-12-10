@@ -1094,6 +1094,10 @@ function evaluate(){
 document.getElementById('check').onclick=evaluate;
 function returnToHome(){
  stopAllGameAudio();
+ // Cada regreso al inicio cierra la sesión actual y reinicia el contador.
+ tries=0;
+ document.getElementById('tries').textContent=tries;
+ syncProgressHud();
  document.getElementById('levelIntro').classList.remove('show');
  document.body.classList.remove('levelIntroOpen','gameStarted');
  document.getElementById('levelSelectScreen').classList.remove('active');
