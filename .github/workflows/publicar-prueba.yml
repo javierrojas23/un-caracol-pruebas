@@ -1,0 +1,38 @@
+name: Publicar versión de prueba de Un Caracol
+
+on:
+  push:
+    branches:
+      - pwa-reinicio-intentos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-prueba
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obtener código de la rama experimental
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar archivos estáticos
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publicar entorno de prueba
+        id: deployment
+        uses: actions/deploy-pages@v4
